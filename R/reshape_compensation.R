@@ -67,7 +67,7 @@ if (file.exists(file.path(wd, opt[['sort']]))) {
     log_print(paste('fluorochrome_order file found', Sys.time()))
     fluorochrome_order <- read.csv(file.path(wd, opt[['sort']]), header=FALSE)[['V1']]
     fluorochrome_order <- intersect(fluorochrome_order, colnames(spillover_matrix))
-    fluorochrome_order <- move_list_items_to_front(fluorochrome_order, colnames(spillover_matrix))
+    fluorochrome_order <- move_list_items_to_front(colnames(spillover_matrix), fluorochrome_order)
     spillover_matrix <- spillover_matrix[fluorochrome_order, fluorochrome_order]
     channels <- row.names(spillover_matrix)
 }
